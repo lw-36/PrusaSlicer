@@ -216,9 +216,14 @@ MainFrame::MainFrame(
         {
             wxTheApp->CallAfter([this]() {
 #if _WIN32
-                // Explorer sometimes caches a stale taskbar-button icon if it's set
-                // before the button exists; re-apply once the window is really on screen.
-                this->SetIcons(main_frame_icon_bundle());
+                // Explorer sometimes caches a stale (generic) taskbar-button icon if it's set
+                // before the button exists, and setting an icon it already has does not refresh
+                // it. Clear the icon first so the shell sees a change, then set the same icons
+                // again: a new bundle would destroy the HICONs the shell may still be using.
+                const wxIconBundle icons = this->GetIcons();
+                ::SendMessage(this->GetHWND(), WM_SETICON, ICON_SMALL, 0);
+                ::SendMessage(this->GetHWND(), WM_SETICON, ICON_BIG, 0);
+                this->SetIcons(icons);
 #endif
 #ifdef USE_NATIVE_MENU
                 this->setup_macos_native_menu_bar();
