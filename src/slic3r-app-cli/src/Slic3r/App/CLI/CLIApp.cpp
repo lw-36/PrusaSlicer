@@ -117,6 +117,11 @@ public:
         PANIC("Ramming dialog not implemented for CLI");
     }
 
+    std::string show_gcode_dialog(const std::string& key, const std::string& value) override
+    {
+        PANIC("G-code dialog not implemented for CLI");
+    }
+
     std::optional<WipingDialogResult> show_wiping_dialog(
         const std::vector<double>& matrix,
         const std::vector<Domain::ColorRGB>& extruder_colours,

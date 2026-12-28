@@ -1,6 +1,7 @@
 #include "Slic3r/App/Config/ConfigItemControl.hpp"
 
 #include "Slic3r/App/Config/ConfigItemTextField.hpp"
+#include "Slic3r/App/Config/ConfigItemGCodeField.hpp"
 #include "Slic3r/App/Config/ConfigItemCheckBox.hpp"
 #include "Slic3r/App/Config/ConfigItemCheckBoxes.hpp"
 #include "Slic3r/App/Config/ConfigItemColorPicker.hpp"
@@ -19,6 +20,7 @@
 #include "Slic3r/App/Config/ConfigItemRammingParams.hpp"
 #include "Slic3r/App/Config/ConfigItemUnitPercentage.hpp"
 #include "Slic3r/Biz/I18N.hpp"
+#include "Slic3r/Biz/GCodePlaceholders/Placeholders.hpp"
 
 #include <fmt/format.h>
 
@@ -162,9 +164,19 @@ ConfigItemControl* ConfigItemControl::config_item_control_factory(
 
     switch (item.def().gui_type) {
     case Slic3r::Domain::ConfigItemDef::GUIType::textfield:
-        item_control =
-            container
-                ->emplace<ConfigItemTextField>(child_index, data_index, item, cb_setter, cbi_index);
+        if (Biz::GCodePlaceholders::is_gcode_template(item.name())) {
+            item_control = container->emplace<ConfigItemGCodeField>(
+                child_index,
+                data_index,
+                item,
+                cb_setter,
+                cbi_index
+            );
+        } else {
+            item_control =
+                container
+                    ->emplace<ConfigItemTextField>(child_index, data_index, item, cb_setter, cbi_index);
+        }
         break;
     case Slic3r::Domain::ConfigItemDef::GUIType::textfields:
         item_control = container->emplace<ConfigItemTextFields>(

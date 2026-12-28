@@ -106,6 +106,8 @@ public:
 
     std::string show_ramming_dialog(const std::string& ramming_parameters) override;
 
+    std::string show_gcode_dialog(const std::string& key, const std::string& value) override;
+
     std::optional<WipingDialogResult> show_wiping_dialog(
         const std::vector<double>& matrix,
         const std::vector<Domain::ColorRGB>& extruder_colours,

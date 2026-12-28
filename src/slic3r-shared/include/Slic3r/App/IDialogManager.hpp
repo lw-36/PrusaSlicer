@@ -104,6 +104,14 @@ public:
 
     virtual std::string show_ramming_dialog(const std::string& ramming_parameters) = 0;
 
+    /**
+     * @brief Lets the user edit a custom G-code template in a modal dialog with a placeholder browser.
+     * @param key Config key of the custom G-code option, selects the option-specific placeholders.
+     * @param value Current G-code template.
+     * @return The edited template, or @p value unchanged when the dialog is cancelled.
+     */
+    virtual std::string show_gcode_dialog(const std::string& key, const std::string& value) = 0;
+
     virtual std::optional<WipingDialogResult> show_wiping_dialog(
         const std::vector<double>& matrix,
         const std::vector<Domain::ColorRGB>& extruder_colours,

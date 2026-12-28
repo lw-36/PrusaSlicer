@@ -54,6 +54,7 @@ src/slic3r-shared/src/Slic3r/App/Config/ConfigItemRammingParams.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ConfigItemSpinBox.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ConfigItemSubstitutions.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ConfigItemTextField.cpp
+src/slic3r-shared/src/Slic3r/App/Config/ConfigItemGCodeField.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ConfigItemUnitPercentage.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ConfigItemUtils.cpp
 src/slic3r-shared/src/Slic3r/App/Config/ExplanationContainer.cpp
@@ -196,6 +197,7 @@ src/slic3r-shared/src/Slic3r/Biz/Format/3mf.cpp
 src/slic3r-shared/src/Slic3r/Biz/Format/3mf/Model3mf.cpp
 src/slic3r-shared/src/Slic3r/Biz/Format/3mf/PrusaFile.cpp
 src/slic3r-shared/src/Slic3r/Biz/Format/3mf/Relations.cpp
+src/slic3r-shared/src/Slic3r/Biz/GCodePlaceholders/Placeholders.cpp
 src/slic3r-shared/src/Slic3r/Biz/MeshExportLogic.cpp
 src/slic3r-shared/src/Slic3r/Biz/MiniZErrorTranslation.cpp
 src/slic3r-shared/src/Slic3r/Biz/Network/HttpCurl.cpp
@@ -227,6 +229,7 @@ src/slic3r-shared-wx/src/Slic3r/App/WX/DialogManager.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/DiffDialog.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/DiffDVCModel.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/DiffNamespace.cpp
+src/slic3r-shared-wx/src/Slic3r/App/WX/EditGCodeDialog.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/ExtraRenderers.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/I18N.cpp
 src/slic3r-shared-wx/src/Slic3r/App/WX/LoadStepDialog.cpp

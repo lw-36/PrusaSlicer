@@ -379,6 +379,8 @@ set(SLIC3R_SHARED_FILES
 
         include/Slic3r/App/Config/ConfigItemTextField.hpp
         src/Slic3r/App/Config/ConfigItemTextField.cpp
+        include/Slic3r/App/Config/ConfigItemGCodeField.hpp
+        src/Slic3r/App/Config/ConfigItemGCodeField.cpp
         include/Slic3r/App/Config/ConfigItemCheckBox.hpp
         src/Slic3r/App/Config/ConfigItemCheckBox.cpp
         include/Slic3r/App/Config/ConfigItemComboBox.hpp
@@ -1203,6 +1205,9 @@ set(SLIC3R_SHARED_FILES
         src/Slic3r/Biz/ExtruderInteractor.cpp
         include/Slic3r/Biz/ExtruderUsage.hpp
 
+        include/Slic3r/Biz/GCodePlaceholders/Placeholders.hpp
+        src/Slic3r/Biz/GCodePlaceholders/Placeholders.cpp
+
         include/Slic3r/Biz/IMdb.hpp
         include/Slic3r/Biz/IColorsChangedListener.hpp
         include/Slic3r/Biz/ProjectSettingsInteractor.hpp
@@ -1849,6 +1854,8 @@ if(SLIC3R_BUILD_TESTS)
 
             test/Slic3r/Biz/Format/3MFTests.cpp
             test/Slic3r/Biz/Format/STEPTests.cpp
+
+            test/Slic3r/Biz/GCodePlaceholders/PlaceholdersTests.cpp
 
             test/Slic3r/Biz/BundleCacheTests.cpp
 

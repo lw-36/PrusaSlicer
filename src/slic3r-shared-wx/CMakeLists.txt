@@ -40,6 +40,8 @@ set(SLIC3R_SHARED_WX_FILES
         src/Slic3r/App/WX/DiffDVCModel.cpp
         include/Slic3r/App/WX/DiffViewCtrl.hpp
         src/Slic3r/App/WX/DiffViewCtrl.cpp
+        include/Slic3r/App/WX/EditGCodeDialog.hpp
+        src/Slic3r/App/WX/EditGCodeDialog.cpp
         include/Slic3r/App/WX/LongStringsDiffDialog.hpp
         src/Slic3r/App/WX/LongStringsDiffDialog.cpp
         include/Slic3r/App/WX/UnsavedChangesDialog.hpp

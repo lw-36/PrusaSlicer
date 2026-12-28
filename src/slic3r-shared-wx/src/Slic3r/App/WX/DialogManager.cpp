@@ -6,6 +6,7 @@
 #include "Slic3r/App/WX/DiffDialog.hpp"
 #include "Slic3r/App/WX/UnsavedChangesDialog.hpp"
 #include "Slic3r/App/WX/RammingDialog.hpp"
+#include "Slic3r/App/WX/EditGCodeDialog.hpp"
 #include "Slic3r/App/WX/WipingDialog.hpp"
 #include "Slic3r/App/WX/WidgetsConfig.hpp"
 #include "Slic3r/App/WX/LoadStepDialog.hpp"
@@ -490,6 +491,15 @@ std::string DialogManager::show_ramming_dialog(const std::string& ramming_parame
         return dlg.get_parameters();
     }
     return ramming_parameters;
+}
+
+std::string DialogManager::show_gcode_dialog(const std::string& key, const std::string& value)
+{
+    EditGCodeDialog dlg(wxTheApp->GetTopWindow(), key, value);
+    if (dlg.ShowModal() == wxID_OK) {
+        return dlg.get_edited_gcode();
+    }
+    return value;
 }
 
 std::optional<WipingDialogResult> DialogManager::show_wiping_dialog(
