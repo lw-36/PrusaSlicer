@@ -17,7 +17,12 @@ function(add_target_to_lua_docs target)
 endfunction()
 
 find_program(EMMYLUA_DOC_CLI_EXECUTABLE NAMES emmylua_doc_cli)
+find_program(MKDOCS_EXECUTABLE NAMES mkdocs)
 
+set(LUA_DOCS_REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../..")
+
+# Creates `target`, which builds the Lua API reference site (HTML, stubs zip and a zip of the
+# whole site) into ${CMAKE_BINARY_DIR}/lua_docs. See doc/lua_api/README.md.
 function(add_lua_docs_target target)
     get_property(all_sources GLOBAL PROPERTY LUA_DOCS_SOURCES)
     if(NOT all_sources)
@@ -27,7 +32,7 @@ function(add_lua_docs_target target)
 
     list(REMOVE_DUPLICATES all_sources)
 
-    set(EXTRACTOR_SCRIPT "${CMAKE_SOURCE_DIR}/cmake/modules/ExtractLuaDocs.cmake")
+    set(EXTRACTOR_SCRIPT "${LUA_DOCS_REPO_ROOT}/cmake/modules/ExtractLuaDocs.cmake")
     set(STUB_DIR "${CMAKE_BINARY_DIR}/lua_stubs")
     set(SOURCES_LIST_FILE "${CMAKE_BINARY_DIR}/.lua_docs_sources.txt")
 
@@ -63,27 +68,44 @@ function(add_lua_docs_target target)
             VERBATIM
     )
 
-    # 3. Create the final target
-    if(EMMYLUA_DOC_CLI_EXECUTABLE)
+    # 3. Create the final target: stubs -> Markdown -> HTML site, stubs zip and site zip.
+    set(missing_tools "")
+    if(NOT EMMYLUA_DOC_CLI_EXECUTABLE)
+        list(APPEND missing_tools "emmylua_doc_cli (EMMYLUA_DOC_CLI_EXECUTABLE)")
+    endif()
+    if(NOT MKDOCS_EXECUTABLE)
+        list(APPEND missing_tools "mkdocs with mkdocs-material (MKDOCS_EXECUTABLE)")
+    endif()
+
+    if(NOT missing_tools)
+        if(NOT SLIC3R_VERSION)
+            message(FATAL_ERROR "add_lua_docs_target: SLIC3R_VERSION is not set.")
+        endif()
         add_custom_target("${target}"
-                COMMAND "${EMMYLUA_DOC_CLI_EXECUTABLE}"
-                --input "${STUB_DIR}"
-                --output "${CMAKE_SOURCE_DIR}/doc/lua_api"
+                COMMAND ${CMAKE_COMMAND}
+                -D "STUB_DIR=${STUB_DIR}"
+                -D "WORK_DIR=${CMAKE_BINARY_DIR}/lua_docs/work"
+                -D "OUTPUT_DIR=${CMAKE_BINARY_DIR}/lua_docs"
+                -D "VERSION=${SLIC3R_VERSION}"
+                -D "DOCS_SRC_DIR=${LUA_DOCS_REPO_ROOT}/doc/lua_api"
+                -D "GETTING_STARTED=${LUA_DOCS_REPO_ROOT}/doc/Plugin_API.md"
+                -D "LOGO=${LUA_DOCS_REPO_ROOT}/resources/icons/PrusaSlicer.svg"
+                -D "EMMYLUA_DOC_CLI=${EMMYLUA_DOC_CLI_EXECUTABLE}"
+                -D "MKDOCS=${MKDOCS_EXECUTABLE}"
+                -P "${LUA_DOCS_REPO_ROOT}/cmake/modules/BuildLuaDocsSite.cmake"
                 # Depend on the marker instead of individual stub files
                 DEPENDS "${EXTRACTION_DONE_MARKER}"
-                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-                COMMENT "Generating Markdown documentation from updated stubs..."
+                COMMENT "Building Lua API reference site from updated stubs..."
                 VERBATIM
         )
     else()
+        list(JOIN missing_tools ", " missing_tools_text)
         add_custom_target("${target}"
-                COMMAND ${CMAKE_COMMAND} -E echo "====================================================="
-                COMMAND ${CMAKE_COMMAND} -E echo " Warning: 'emmylua_doc_cli' was not found in PATH."
-                COMMAND ${CMAKE_COMMAND} -E echo " Lua documentation generation is skipped."
-                COMMAND ${CMAKE_COMMAND} -E echo "====================================================="
-                COMMENT "Skipping Lua documentation generation."
+                COMMAND ${CMAKE_COMMAND} -E echo "Cannot build Lua API docs, not found: ${missing_tools_text}."
+                COMMAND ${CMAKE_COMMAND} -E echo "See doc/lua_api/README.md."
+                COMMAND ${CMAKE_COMMAND} -E false
                 VERBATIM
         )
-        message(STATUS "emmylua_doc_cli not found; '${target}' target will be a no-op.")
+        message(STATUS "Lua API docs: missing ${missing_tools_text}; '${target}' will fail when built.")
     endif()
 endfunction()

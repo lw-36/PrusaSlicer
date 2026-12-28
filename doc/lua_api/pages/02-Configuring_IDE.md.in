@@ -1,0 +1,21 @@
+# Configuring IDE for Plugin development
+
+To generate this API reference site, we internally use `emmylua_doc_cli`. If you  use IDE with Emmylua plugin,
+you can add Plugin API Lua stubs to your project configuration, to get autocomplete feature working with Prusa Slicer
+Plugin API.
+
+Just download [this zip file](@LUA_DOCS_STUBS_ZIP@) and unzip it to some location and update your `.emmyrc.json` in your project (or create
+one if no such exists) with following content:
+
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/EmmyLuaLs/emmylua-analyzer-rust/refs/heads/main/crates/emmylua_code_analysis/resources/schema.json",
+    "workspace": {
+        "library": [
+            "ABSOLUTE_PATH_TO_STUBS"
+        ]
+    }
+}
+```
+
+Note: You can also use these .lua files to let your AI agent learn the Prusa Slicer Plugin API.
