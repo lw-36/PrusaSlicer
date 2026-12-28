@@ -5,5 +5,8 @@ set(SLIC3R_APP_NAME "PrusaSlicer")
 set(SLIC3R_APP_KEY "PrusaSlicer")
 set(SLIC3R_VERSION "3.0.0-beta1")
 set(SLIC3R_BUILD_ID "PrusaSlicer-${SLIC3R_VERSION}+UNKNOWN")
+# Shown to the user in the window title and the About dialog. SLIC3R_BUILD_ID stays the identifier
+# written to project files, which readers expect to start with "PrusaSlicer-".
+set(SLIC3R_DISPLAY_BUILD_ID "lw36-PrusaSlicer-${SLIC3R_VERSION}")
 set(SLIC3R_RC_VERSION "3,0,0,0")
 set(SLIC3R_RC_VERSION_DOTS "3.0.0.0")

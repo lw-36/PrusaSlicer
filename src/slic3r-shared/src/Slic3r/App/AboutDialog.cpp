@@ -330,7 +330,7 @@ void AboutDialog::build_header()
 
     // TRN About dialog. {} is a placeholder for the identifier of the application build.
     const std::string build = Biz::_u8L("Build {}");
-    Text* build_text = info->emplace_back<Text>(fmt::format(fmt::runtime(build), SLIC3R_BUILD_ID));
+    Text* build_text = info->emplace_back<Text>(fmt::format(fmt::runtime(build), SLIC3R_DISPLAY_BUILD_ID));
     build_text->set_text_color(secondary_color);
 
     Text* system_text = info->emplace_back<Text>(system_info());

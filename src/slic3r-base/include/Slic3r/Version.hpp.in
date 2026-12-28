@@ -4,6 +4,7 @@
 #define SLIC3R_APP_KEY "@SLIC3R_APP_KEY@"
 #define SLIC3R_VERSION "@SLIC3R_VERSION@"
 #define SLIC3R_BUILD_ID "@SLIC3R_BUILD_ID@"
+#define SLIC3R_DISPLAY_BUILD_ID "@SLIC3R_DISPLAY_BUILD_ID@"
 #define SLIC3R_COPYRIGHT_YEAR "@SLIC3R_COPYRIGHT_YEAR@"
 
 namespace Slic3r {
@@ -11,5 +12,7 @@ namespace Slic3r {
     constexpr const char* APP_KEY = SLIC3R_APP_KEY;
     constexpr const char* VERSION = SLIC3R_VERSION;
     constexpr const char* BUILD_ID = SLIC3R_BUILD_ID;
+    /// Build identifier shown to the user; BUILD_ID is the one stored in files and sent to services.
+    constexpr const char* DISPLAY_BUILD_ID = SLIC3R_DISPLAY_BUILD_ID;
     constexpr const char* COPYRIGHT_YEAR = SLIC3R_COPYRIGHT_YEAR;
 }
